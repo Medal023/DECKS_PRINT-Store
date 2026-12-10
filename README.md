@@ -1,11 +1,11 @@
-# DECKS_PRINT Store — V0.0.1
-Loja estática, catálogo, busca, filtros, carrinho local e checkout WhatsApp.
+# DECKS_PRINT Store — V0.9.0
+Loja estática GitHub Pages com Supabase REST, catálogo, filtros, carrinho local, atacado por modelo e disponibilidade.
 
-## Configuração
-Edite config.js: whatsapp deve conter 55 + DDD + número; image deve apontar para uma foto real (ex.: images/bahia.webp). Os modelos e preços iniciais são exemplos a confirmar. Nenhuma foto real foi adicionada. O checkout permanece bloqueado enquanto o número não for configurado.
+## Administração
+Abra admin.html. Crie um usuário em Supabase Authentication > Users, depois autorize seu UUID em decks_admins via SQL Editor: insert into public.decks_admins(user_id) values ('UUID_DO_USUARIO'); Não conceda acesso a contas desconhecidas. Configure o WhatsApp e carregue imagens reais pelo painel. Login em memória; recarregar exige novo login. Estoque é informativo, não reservado pelo checkout. O pedido é enviado manualmente pelo cliente no WhatsApp; cliques não são vendas.
 
 ## Publicação
-Settings > Pages > Build and deployment > Source: GitHub Actions. Execute o workflow Deploy store na aba Actions. Também pode usar Deploy from a branch, main, /(root), se preferir sem workflow.
+Settings > Pages > Source: GitHub Actions. Workflow Deploy store. Não há dependências de build. Somente chave publicável no frontend.
 
-## Limitações
-Não há banco de dados, login administrativo nem controle de estoque nesta versão. Não coleta pagamentos nem confirma pedidos; o cliente envia a mensagem no WhatsApp. Carrinho salvo no navegador. Não inclua chaves privadas no repositório público.
+## Validação pendente
+Login real, upload de fotos, checkout com número comercial e testes de navegador. O catálogo depende da disponibilidade do Supabase. Não há pagamento online.
