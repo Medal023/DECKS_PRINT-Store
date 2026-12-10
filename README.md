@@ -9,3 +9,6 @@ Settings > Pages > Source: GitHub Actions. Workflow Deploy store. Não há depen
 
 ## Validação pendente
 Login real, upload de fotos, checkout com número comercial e testes de navegador. O catálogo depende da disponibilidade do Supabase. Não há pagamento online.
+
+## V1.1 RC — Authentication
+Admin: create/invite the confirmed owner in Authentication > Users and authorize only their UUID in decks_admins. First access uses email OTP, TOTP enrollment, then password. Existing factors are required on recovery. RLS requires aal2 for administration. Native Auth password change/recovery policy must also be independently validated; this UI alone cannot enforce dual-factor password resets against direct Auth API calls. Configure email templates with {{ .Token }}, custom SMTP and Google provider/allowed redirect URL before testing customer login. SMS not enabled. Customer account sync uses latest saved cart (no automatic merge), favorites and self-reported checkout clicks, not confirmed orders. Session in memory, reauthentication required after reload. No secrets in GitHub.
